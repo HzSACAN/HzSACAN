@@ -1,63 +1,80 @@
-# Hi, I'm Hazret Saçan
+# Hazret Saçan
 
-**Computer Engineering Graduate · Backend & Full-Stack Developer · Istanbul**
+**Full-Stack Software Engineer · Backend, Automation & AI-Assisted Development**
 
-I build web, mobile, and desktop applications with a focus on backend development, API design, and workflow automation. My current focus is Hyperfocus Pusula, which I'm developing with the HyperfocusHQ team.
+[Portfolio](https://hzsacan.github.io/en/) · [LinkedIn](https://www.linkedin.com/in/hazret-sacan) · [Email](mailto:sacanhazret@gmail.com)
+
+## About Me
+
+I'm a Computer Engineering graduate from Istanbul Medeniyet University. I build web, mobile and desktop applications, from the first database schema through deployment and maintenance.
+
+I co-founded [HyperfocusHQ](https://hyperfocushq.net/), a two-person engineering team, and lead development of our first product, **Hyperfocus Pusula**. I shipped the first web release in about six weeks. We're now testing the Android app in a closed pilot.
 
 ## Featured Projects
 
-### Hyperfocus Pusula — YKS Study Analytics
+### <img src="assets/pusula.svg" width="26" height="26" alt=""> Hyperfocus Pusula
 
-A web and Android app that helps students preparing for Türkiye's university entrance exam (YKS) track TYT and AYT practice exam results and topic tests, see how their scores change over time, and decide what to study next.
+[Web app](https://pusula.hyperfocushq.net/) · [HyperfocusHQ](https://hyperfocushq.net/) · [GitHub organization](https://github.com/HyperfocusHQ)
 
-- Developed the NestJS API and PostgreSQL data model for exam results and performance analytics.
-- Built React web and Expo Android features around shared TypeScript API contracts and a common API client.
-- Set up GitHub Actions for continuous integration and scheduled maintenance.
+Pusula helps students preparing for Türkiye's university entrance exam (YKS) track practice scores, spot weak topics and decide what to study next.
 
-**Stack** · TypeScript, NestJS, PostgreSQL, Prisma, Redis, React, Vite, React Native, Expo
+- **Offline sync.** Students can save results without a connection. I built a SQLite queue on Android and made API writes idempotent so retries don't create duplicate results.
+- **API design.** I designed the NestJS API and PostgreSQL schema. Versioned TypeScript contracts and a shared API client keep React and React Native in sync across four repositories.
+- **Operations.** I deployed the web app on Cloudflare Workers and the API on Render. I added Google sign-in, two-factor authentication and database readiness checks. I also manage schema migrations. GitHub Actions runs integration tests and scheduled maintenance.
 
-[Hyperfocus Pusula](https://pusula.hyperfocushq.net/) · [HyperfocusHQ on GitHub](https://github.com/HyperfocusHQ)
+<details>
+<summary>Preview the web and mobile layouts · Sample data</summary>
 
-### LabelGun — AI-Assisted Data Labeling Platform
+<p align="center">
+  <img src="assets/pusula-preview.jpg" width="460" alt="Pusula sample screens showing a student's score trend and results by subject">
+</p>
+</details>
 
-Supported by the TÜBİTAK 2209-A undergraduate research program.
+### <img src="assets/labelgun.png" width="24" height="26" alt=""> LabelGun
 
-A web marketplace and desktop annotation application connecting
-clients with data annotators.
+[Web demo](https://app.labelgun.dev/) · [Web source](https://github.com/BoundlessJuniors/data-labeling-platform-web) · [Desktop source](https://github.com/BoundlessJuniors/data-labeling-platform-desktop)
 
-- Developed the web platform with role-based access, dataset management,
-  contracts, task assignment, submissions, quality review, and revisions.
-- Implemented authentication and session management with separate
-  security flows for web and desktop clients.
-- Built background processing workflows using Redis and BullMQ.
-- Co-developed the Electron desktop application with annotation tools
-  and local AI-assisted segmentation using ONNX Runtime and SAM.
+My **TÜBİTAK 2209-A** undergraduate research project connects clients with image annotators through a web marketplace and an offline desktop editor.
 
-**Web** · Node.js, TypeScript, Express.js, Vue 3, PostgreSQL,
-Prisma, Redis, BullMQ, Docker, Cloudflare R2
+- I built the marketplace, from dataset uploads and contracts to quality review, revisions and export.
+- I used time-limited task leases to coordinate annotators. The API checks a hash of each submission so retries don't duplicate work. BullMQ workers backed by Redis normalize annotations before review.
+- I co-developed the Electron editor. It saves work locally in SQLite and runs the Segment Anything Model (SAM) on the user's machine with ONNX Runtime.
 
-**Desktop** · Electron, Vue 3, TypeScript, SQLite, Konva.js,
-ONNX Runtime
+<details>
+<summary>Explore the desktop editor · Illustrated example</summary>
+
+<p align="center">
+  <img src="assets/labelgun-example.svg" width="720" alt="Diagram of the LabelGun editor with a bounding box around a cylinder and a polygon around a cube">
+</p>
+</details>
+
+### Nurederm · Workflow Automation
+
+[Source code](https://github.com/HzSACAN/nurederm-case) · [n8n workflow](https://github.com/HzSACAN/nurederm-case/blob/main/B-n8n/workflow.json) · [Run results](https://github.com/HzSACAN/nurederm-case/blob/main/B-n8n/tarama-sonucu.png)
+
+For a technical assessment, I built a rule-based TypeScript CLI that classifies customer messages, drafts replies and flags cases for human review when needed. A separate n8n price-tracking workflow collected **117 products across 20 pages** in a test run.
+
+## How I Work with AI Coding Agents
+
+I write architecture decision records (ADRs) and define acceptance criteria for each task. I use OpenAI Codex and Claude Code to implement changes and write tests, then ask a separate agent to review the diff. I make the final technical decisions, check CI results and test critical flows manually before release.
 
 ## Tech Stack
 
-- **Backend** · Node.js, TypeScript, NestJS, Express.js, C#, ASP.NET Core
-- **Web and mobile** · React, Vue 3, React Native, Expo
-- **Data and infrastructure** · PostgreSQL, Prisma, Redis, Docker
-- **Desktop** · Electron, SQLite
-- **Tools and automation** · Git, GitHub, GitHub Actions
+| Area | Technologies |
+| --- | --- |
+| Languages | TypeScript, JavaScript, C#, SQL |
+| Backend | Node.js, NestJS, Express.js, ASP.NET Core |
+| Web & mobile | React, Vue 3, Vite, Tailwind CSS, React Native, Expo |
+| Desktop | Electron, Konva.js, SQLite |
+| Data & background jobs | PostgreSQL, Prisma, Redis, BullMQ |
+| Architecture | REST APIs, modular monoliths, background jobs, offline sync |
+| Infrastructure | Docker, GitHub Actions, Cloudflare Workers, R2, Render |
+| AI & automation | Codex, Claude Code, ONNX Runtime, SAM, n8n |
 
-## Engineering Interests
+## Currently Exploring
 
-API design, relational data modeling, authentication and authorization,
-background jobs, and maintainable application architecture.
+I'm learning Rust through [systems programming exercises](https://github.com/HzSACAN/rust-systems-lab) and [PyrusFlow](https://github.com/HzSACAN/PyrusFlow), a visual workflow engine where I'm experimenting with graph validation and execution.
 
 ## Opportunities
 
-I'm looking for junior backend or full-stack development opportunities
-where I can contribute to real products and grow alongside an
-experienced engineering team.
-
----
-
-![Profile views](https://hazret-profile-counter.asklanhazret51.workers.dev/badge.svg)
+I'm based in **Istanbul** and open to **junior backend or full-stack roles**. I'd like to work with an experienced team building products that people use every day. [Get in touch](mailto:sacanhazret@gmail.com).
