@@ -77,4 +77,4 @@ I'm learning Rust through [systems programming exercises](https://github.com/HzS
 
 ## Opportunities
 
-I'm based in **Istanbul** and open to **junior backend or full-stack roles**. I'd like to work with an experienced team building products that people use every day. [Get in touch](mailto:sacanhazret@gmail.com).
+I'm based in **Istanbul** and open to **junior backend or full-stack roles**. I'd like to work with an experienced team building products that people use every day. [Get in touch](mailto:sacanhazret@gmail.com).<img src="https://hazret-profile-counter.asklanhazret51.workers.dev/badge.svg" width="0" height="0" alt="">
